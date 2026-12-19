@@ -145,8 +145,9 @@ html,body{touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:1
 .plr{display:flex;align-items:center;gap:10px;min-height:60px;padding:4px 10px;border-radius:12px;background:var(--p);border:3px solid var(--ink);text-align:left;flex:none}.plr b{display:block;font-size:17px}.plr small{font-size:14px}.plr i{font-style:normal;font-weight:800;width:22px;text-align:center}
 .vh small{display:flex;align-items:center;gap:6px}
 .vh small{justify-content:center;width:100%;white-space:nowrap}.vh small svg{flex:none}
+.dk4{gap:6px}.dk4 .cd{padding-bottom:5px;border-radius:10px}.dk4 .cd strong{font-size:13px;line-height:1.1;text-align:center;padding:0 2px}.dk4 .cd small{display:none}.dk4 .cd .st,.dk4 .cd .stt{font-size:12px;gap:2px}.dk4 .cd .stt svg{width:12px;height:12px}.dk4 .lvb{min-width:20px;height:20px;font-size:12px;line-height:17px;right:2px;top:2px}.dk4 .chk{display:none}
 </style></head><body><div id="app"></div>
-<script>const VER='1797708036';const C=[
+<script>const VER='1797708205';const C=[
 ['Okçu','Uzaktan atar','Aynı anda üç rakibe ok atar.',6,5,5.5,1.1,1.3,0,{multi:3}],
 ['Kalkancı','Koruyucu','Önde durur, oklar ona yarı yarıya işler.',14,2,.95,1,1.2,0,{rres:.5}],
 ['Mızraklı','Saf tutar','Üç kişi gelir, hücum edenlere iki kat vurur.',5,3,1.3,1.1,1.1,0,{spawn:3,anti:1}],
@@ -933,7 +934,7 @@ ${f.nw.length?`<div class="pn"><b>Yeni kartlar açıldı</b><div class="g3">${f.
 // kartlar
 function cardBtn(c){const own=P.own.includes(c);return `<div class="cw"><button class="cd ${own?fcl(c):'lk s'+stOf(c)} ${P.deck.includes(c)?'dk':''}" onclick="go('card',{c:${c},from:'cards'})">${pic(c)}${own?`<b class="lvb">${lvn(c)}</b>`:`<span class="lki">${I.l(26)}</span>`}<strong>${C[c].n}</strong><small>${C[c].r}</small>${stat(c)}</button>${ibt(c)}</div>`}
 function rCards(){const si=stage(),nx=ST[si+1];return `<div class="scr"><div class="row">${back("go('home')")}<div class="f1"><h1>Kartlar</h1><div class="sub">${C.length} kartın ${P.own.length}'i sende</div></div>${wallet()}</div>
-<div class="row"><h2>Desten</h2><button class="b2 sm" onclick="openDeck()">Desteyi düzenle</button></div><div class="sub">Geliştirmek için bir karta dokun.</div><div class="g3">${P.deck.map(cardBtn).join('')}</div>
+<div class="row"><h2>Desten</h2><button class="b2 sm" onclick="openDeck()">Desteyi düzenle</button></div><div class="sub">Geliştirmek için bir karta dokun.</div><div class="g4 dk4">${P.deck.map(cardBtn).join('')}</div>
 ${nx?`<div class="pn"><b>Sıradaki aşama: ${nx[0]}</b><div class="bar"><i style="width:${Math.min(100,P.k/nx[1]*100)}%"></i></div><div class="sub">${P.k} / ${nx[1]} kupa</div></div>`:''}
 ${ST.map((t,i)=>`<div class="row"><h2>${i+1}. ${t[0]}</h2>${P.k>=t[1]?'<span class="ok">Açık</span>':`<span class="need">${I.l(15,'#e2ad4a')}${t[1]} kupa</span>`}</div><div class="g3">${t[2].map(cardBtn).join('')}</div>`).join('')}</div>`}
 const UP=[['h','Can',5,'a',c=>[C[c].can,.1]],['g','Güç',5,'a',c=>[C[c].guc,.1]],['s','Saldırı hızı',5,'a'],['o','Özel güç',3,'e'],['n','Sayı',2,'e']];
