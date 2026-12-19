@@ -189,8 +189,10 @@ html,body{touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:1
 @media (prefers-reduced-motion:reduce){.pwc.chg{animation:none}}
 
 .tpb.ygb{align-items:center;text-align:center;gap:10px;padding:22px 18px}.tpb.ygb>b{font-size:26px;line-height:1.1}.tpb.ygb>span{font-size:16px;line-height:1.3}.tpb.ygb .bt{width:100%;font-size:22px;min-height:60px}.tpb.ygb .b2{width:100%;background:#e9ecf7;color:var(--ink)}#ygn{background:rgba(10,14,30,.7)}
+
+.pn.rvn{border:3px solid var(--y);gap:8px}.pn.rvn>b{font-size:20px}
 </style></head><body><div id="app"></div>
-<script>const VER='1797712037';const C=[
+<script>const VER='1797712366';const C=[
 ['Okçu','Uzaktan atar','Aynı anda üç rakibe ok atar.',6,5,5.5,1.1,1.3,0,{multi:3}],
 ['Kalkancı','Koruyucu','Önde durur, oklar ona yarı yarıya işler.',14,2,.95,1,1.2,0,{rres:.5}],
 ['Mızraklı','Saf tutar','Üç kişi gelir, hücum edenlere iki kat vurur.',5,3,1.3,1.1,1.1,0,{spawn:3,anti:1}],
@@ -826,14 +828,14 @@ function rHot(){snd('horn');setTimeout(()=>snd('roar'),350);clearTimeout(rHot.t)
 // canlı maç
 const mb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},lr=tag=>mb(Math.imul(M.lv.tohum+1,7919)+Math.imul(M.r,104729)+Math.imul(tag,1299721)),sdL=seat=>seat==M.lv.seat?0:1,myLv=c=>M&&M.lv?Object.assign({},L0,M.lv.me.lv[c]):lv(c);
 function lvInfo(){const l={};for(const c of P.deck)l[c]=lv(c);return{ad:ACC?ACC.ad:'Misafir',k:P.k,deck:P.deck.slice(),lv:l,cm:P.cm||0,av:P.av}}
-function lvSend(e){if(!LV)return;e.i=LV.oi=(LV.oi||0)+1;LV.out.push(e);lvTick()}
-function lvStart(){clearInterval(lvStart.t);lvStart.c=0;lvStart.t=setInterval(()=>{if(V.scr=='battle'||(LV&&LV.out.length)||++lvStart.c%3==0)lvTick()},350);clearInterval(lvStart.u);lvStart.u=setInterval(lvUi,250)}
+function lvSend(e){if(!LV)return;e.m=LV.m|0;e.i=LV.oi=(LV.oi||0)+1;LV.out.push(e);lvTick()}
+function lvStart(){clearInterval(lvStart.t);lvStart.c=0;lvStart.t=setInterval(()=>{if(V.scr=='battle'||(LV&&(LV.out.length||LV.rm))||++lvStart.c%3==0)lvTick()},350);clearInterval(lvStart.u);lvStart.u=setInterval(lvUi,250)}
 function lvStop(){clearInterval(lvStart.t);clearInterval(lvStart.u);LV=null}
 async function lvOpen(){if(P.deck.length!=4)return openDeck();if(V.lb)return;V.lb=1;V.lt='Oda açılıyor…';render();try{const r=await rpc('samata_oda_ac',{p_oyuncu:lvInfo()});if(!r.ok)throw 0;LV={kod:r.kod,jeton:r.jeton,seat:0,n:0,q:[],out:[],st:'bekle'};V.lt='';lvStart()}catch(e){V.lt='Oda açılamadı. İnternetini kontrol edip yeniden dene.'}V.lb=0;if(V.scr=='live')render()}
 async function lvJoin(){if(P.deck.length!=4)return openDeck();const k=(($('#lk')||{}).value||'').trim();V.lk=k;if(!/^\d{4}$/.test(k)){V.lt='Oda kodu 4 rakamdan oluşur.';return render()}if(V.lb)return;V.lb=1;V.lt='Odaya giriliyor…';render();
  try{const r=await rpc('samata_oda_gir',{p_kod:k,p_oyuncu:lvInfo()});if(!r.ok)V.lt=r.hata=='yok'?'Bu kodla açık bir oda yok.':r.hata=='dolu'?'Bu oda dolmuş ya da maç başlamış.':'Odaya girilemedi.';else{LV={kod:k,jeton:r.jeton,seat:1,n:0,q:[],out:[],st:'oyun'};V.lt='';V.lb=0;lvStart();return lvBegin(r.ev,r.tohum,r.ar)}}catch(e){V.lt='Bağlanılamadı. İnternetini kontrol edip yeniden dene.'}V.lb=0;if(V.scr=='live')render()}
 function lvCancel(){if(LV){lvSend({t:'cik'});LV.end=1}V.lt='';render()}
-function lvBegin(opp,tohum,ar){const g=temiz(opp),me=temiz(lvInfo());if(!g||!me){V.lt='Rakibin bilgisi okunamadı.';if(LV){lvSend({t:'cik'});LV.end=1}return go('live')}
+function lvBegin(opp,tohum,ar){V.rno=0;if(LV){LV.opp=opp;LV.tohum=tohum}const g=temiz(opp),me=temiz(lvInfo());if(!g||!me){V.lt='Rakibin bilgisi okunamadı.';if(LV){lvSend({t:'cik'});LV.end=1}return go('live')}
  M={gh:g,cm:[me.cm,g.cm],pw:[null,null],luck:[0,0],r:0,hp:[4,4],army:[[],[]],deck:[me.deck.slice(),g.deck.slice()],ai:1,ar:cI(ar,0,4,0),rn:g.ad,lv:{seat:LV.seat,tohum:cI(tohum,0,1e9,0),me,rdy:[null,null],res:{},tm:P.ltm||0}};go('vs');clearTimeout(newMatch.t);newMatch.t=setTimeout(()=>{if(V.scr=='vs'&&M&&M.lv)nextRound()},2600)}
 function lvRound(){const L=M.lv;L.rdy=[null,null];L.pdl=0;M.pw=[null,null];for(const seat of[0,1]){const s=sdL(seat),g=lr(10+seat);M.luck[s]=0;if(g()<.3){M.pw[s]=g()*PW.length|0;M.luck[s]=1}if(M.hotR==M.r&&M.pw[s]==null)M.pw[s]=g()*PW.length|0}
  const b=(M.r==1?3:4)+(hot()?2:0);M.pk={i:[0,0],n:[b,b],turn:sdL((M.r+1)%2),last:''};M.ph='pick';M.pl=0;M.opts=M.pk.turn?[]:options(M.army[0],M.deck[0],M.r);L.dl=Date.now()+20000;go('field',{sel:null});lvPump()}
@@ -847,7 +849,9 @@ function lvOk(o,nx){if(!o||typeof o!='object')return null;const A=M.army[1],c=o.
  if(o.t=='up')return has&&o.m>=1&&o.m<=2.5?[{t:'up',c,m:+o.m,r:cI(o.r,0,3,0)},0]:null;
  if(o.t=='all')return A.length&&o.m>=1&&o.m<=1.5?[{t:'all',m:+o.m,r:cI(o.r,0,2,0)},0]:null;return null}
 function lvPump(){const L=LV;if(!L||!M||!M.lv)return;let ch=0;while(L.q.length&&M&&M.lv){const e=L.q[0];
-  if(e.t=='cik'){L.q.shift();return lvWin('Rakibin maçtan çıktı.')}
+  if((e.m|0)!=(L.m|0)){L.q.shift();continue}
+  if(e.t=='cik'){L.q.shift();if(L.rm||V.scr=='end'){L.rm=null;L.end=1;V.rno=1;if(V.scr=='end')render();return}return lvWin('Rakibin maçtan çıktı.')}
+  if(e.t=='rev'){L.q.shift();if(L.rm&&!L.rm.opp){L.rm.opp=1;snd('buy');if(V.scr=='end')render();lvRev()}continue}
   if(e.t=='res'){L.q.shift();if(M.lv.res[e.r]==null)M.lv.res[e.r]=cI(e.w,0,2,2);if(B&&B.wait&&V.scr=='battle'){const w=$('#lw');if(w)w.remove();endRound()}continue}
   if(e.r<M.r){L.q.shift();continue}
   if(e.t=='pw'){if(e.r!=M.r||V.scr=='field')break;L.q.shift();if(V.scr=='battle'&&B&&B.inp)lvInp(1,e.cm?1:0,cI(e.at,0,4000,0));continue}
@@ -863,14 +867,20 @@ async function lvTick(){const L=LV;if(!L||L.busy)return;L.busy=1;try{
   else if(!L.end)await lvPoll(L)}catch(e){L.err=(L.err||0)+1}
  L.busy=0;if(LV===L&&L.end&&!L.out.length)return lvStop();if(LV===L&&L.out.length)setTimeout(lvTick,60)}
 function lvLost(){const inM=M&&M.lv;lvStop();setRnd();if(inM){B=null;M=null;V.pz=0}go('live',{lt:'Oda kapandı ya da bağlantı koptu.'})}
-function lvWin(msg){if(!M||!M.lv)return;V.pz=0;V.tip=null;clearTimeout(newMatch.t);M.hp[1]=0;V.lmsg=msg;B=null;finish([])}
-function lvUi(){const L=LV;if(!L)return;if(L.err>=12&&!L.end)return lvLost();if(!M||!M.lv){return}const now=Date.now(),X=M.lv,cd=$('#lcd'),st=$('#lst');let left=null;
+function lvRmHTML(){const L=LV,ad=M&&M.gh?M.gh.ad:'Rakibin';if(!L||!L.rm)return V.rno?`<div class="pn"><b>Rövanş olmadı</b><div class="sub">${ad} yeniden oynamayı kabul etmedi ya da süre doldu.</div></div>`:'';const r=L.rm;
+ return `<div class="pn rvn"><b>${r.opp?`${ad} rövanş istiyor!`:'Rövanş ister misin?'}</b><div class="sub">${r.me?`${ad} bekleniyor…`:`İkiniz de 15 saniye içinde tamam derseniz maç aynı desteyle yeniden başlar.`}</div>${r.me?'<div class="lwt"><i></i><i></i><i></i></div>':`<button class="bt" onclick="lvRevMe()">Tamam, yeniden oyna <b class="lcd" id="lcd"></b></button>`}</div>`}
+function lvRevMe(){const L=LV;if(!L||!L.rm||L.rm.me)return;L.rm.me=1;lvSend({t:'rev'});snd('click');render();lvRev()}
+function lvRev(){const L=LV;if(!L||!L.rm||!L.rm.me||!L.rm.opp)return;L.m=(L.m|0)+1;L.rm=null;const t=((Math.imul(L.tohum|0,31)+L.m*977)>>>0)%16777216;B=null;lvBegin(L.opp,t,t%5)}
+function lvRmEnd(){const L=LV;if(!L||!L.rm)return;L.rm=null;V.rno=1;lvSend({t:'cik'});L.end=1;if(V.scr=='end')render()}
+function lvWin(msg){if(!M||!M.lv||V.scr=='end')return;V.pz=0;V.tip=null;clearTimeout(newMatch.t);M.hp[1]=0;V.lmsg=msg;B=null;finish([])}
+function lvUi(){const L=LV;if(!L)return;if(L.rm&&(V.scr!='end'||Date.now()>L.rm.dl+(L.rm.me?2500:0)))return lvRmEnd();if(L.err>=12&&!L.end)return L.rm?lvRmEnd():lvLost();if(!M||!M.lv){return}const now=Date.now(),X=M.lv,cd=$('#lcd'),st=$('#lst');let left=null;
  if(V.scr=='field'&&M.ph=='pick'&&M.pk.turn==0){left=X.dl-now;if(left<=0&&!V.pz)return choose(0)}
  else if(V.scr=='field'&&M.ph=='place'&&!X.rdy[0]){lvPlaceChk();left=X.pdl-now;if(left<=0)return lvReady()}
  else if(V.scr=='round'){left=X.rdl-now;if(left<=0)return nextRound()}
+ else if(V.scr=='end'&&L.rm)left=L.rm.dl-now;
  if(cd){const t=left==null?'':Math.max(0,Math.ceil(left/1000))+'';if(cd.textContent!==t)cd.textContent=t;cd.classList.toggle('hot',left!=null&&left<6000)}
  if(st&&L.bos>10&&!st.dataset.o){st.dataset.o=1}if(st&&L.bos>10)st.textContent=`Rakipten ${L.bos} saniyedir ses yok; 60 saniyeyi bulursa maç senin sayılır.`;
- if(L.bos>=60&&!L.end)lvWin('Rakibin bağlantısı koptu.')}
+ if(L.bos>=60&&!L.end&&V.scr!='end')lvWin('Rakibin bağlantısı koptu.')}
 function lvUnits(){const lock=c=>!P.own.includes(c);setRnd(lr(1));const a=()=>buildUnits(M.army[0],0,myLv,1),b=()=>buildUnits(M.army[1],1,c=>Object.assign({},L0,M.gh.lv[c]),1,lock);return M.lv.seat?[...b(),...a()]:[...a(),...b()]}
 function lvStep(S){if(S.t>=B.evL){B.evL=1e9;fieldEvent(B.evK)}for(const i of B.inp)if(i.at==B.k){B.ap=1;usePw(i.s,i.cm);B.ap=0}}
 function lvPw(cm){if(!B||B.done||B.S.win>=0||qd(0,cm))return;if(cm?B.cmU[0]:M.pw[0]==null)return;const at=B.k+90;lvInp(0,cm,at);lvSend({t:'pw',r:M.r,cm,at});snd('click');updPw(0)}
@@ -1045,14 +1055,14 @@ function rRound(){const w=V.res.w,two=!M.ai;return `<div class="scr"><div class=
 <div class="row vs"><div class="who me"><b>${nm(0)}</b><span>${hearts(M.hp[0])}</span></div><div class="who op2"><b>${nm(1)}</b><span>${hearts(M.hp[1])}</span></div></div>
 ${V.res.star?`<div class="pn str"><div class="row"><span class="sti">${pic(V.res.star.c)}</span><div class="f1"><b>Turun yıldızı: ${C[V.res.star.c].n}</b><div class="sub">${nm(V.res.star.s)} tarafında ${Math.round(V.res.star.v)} hasar verdi.${M.ai&&V.res.star.s==0?' Sana 10 altın kazandırdı.':''}</div></div></div></div>`:''}${hot()?`<div class="pn"><b>Maç kızıştı</b><div class="sub">Kim önde olursa olsun iki taraf da her tur 2 seçim fazla yapar.</div></div>`:''}${seenHTML(V.res.seen)}<div class="sp1"></div><button class="bt" onclick="nextRound()">${M.r+1}. tura geç${M.lv?' <b class="lcd" id="lcd"></b>':''}</button></div>`}
 function finish(seen){const win=M.hp[0]>0;if(M.ai){qAdd('play');if(win)qAdd('win')}snd(win||!M.ai?'win':'lose');if(!M.ai)return go('end',{fin:{win,two:1,nw:[],seen:[]}});const left=M.hp[0],R=M.gh?(win?{k:20,a:60+10*left,e:0}:{k:-Math.min(5,P.k),a:20,e:0}):win?{k:40,a:100+20*left,e:left}:{k:-Math.min(15,P.k),a:30,e:0},r0=rkOf(P.k),S=P.st=P.st||{m:0,w:0,s:0,bs:0};S.m++;if(win){S.w++;S.s=(S.s||0)+1;S.bs=Math.max(S.bs||0,S.s)}else S.s=0;if(M.gh&&ACC)rpc('samata_duello',{p_ad:ACC.ad,p_jeton:ACC.jeton,p_rakip:M.gh.ad,p_kazandi:win}).then(()=>{V.defL=0;V.def=null}).catch(()=>{});P.k+=R.k;P.a+=R.a;P.e+=R.e;const nw=[];
- ST.forEach(t=>{if(P.k>=t[1]&&!t[2].some(c=>P.own.includes(c))){P.own.push(t[2][0]);nw.push(t[2][0])}});save();if(LV)LV.end=1;setRnd();go('end',{fin:{win,R,nw,seen,ru:rkOf(P.k)>r0?rkOf(P.k):0,gh:M.gh?M.gh.ad:'',lm:V.lmsg||'',lv:M.lv?1:0}});V.lmsg=''}
+ ST.forEach(t=>{if(P.k>=t[1]&&!t[2].some(c=>P.own.includes(c))){P.own.push(t[2][0]);nw.push(t[2][0])}});save();if(LV){if(M.lv&&!V.lmsg&&!LV.end&&LV.n<450)LV.rm={dl:Date.now()+15000,me:0,opp:0};else LV.end=1}setRnd();go('end',{fin:{win,R,nw,seen,ru:rkOf(P.k)>r0?rkOf(P.k):0,gh:M.gh?M.gh.ad:'',lm:V.lmsg||'',lv:M.lv?1:0}});V.lmsg=''}
 function rEnd(){const f=V.fin,rw=(i,v,l)=>`<div class="rw">${i}<b>${v>0?'+':''}${v}</b><small>${l}</small></div>`;
  if(f.two)return `<div class="scr"><div class="sp1"></div><div class="c"><h1 class="big">${f.win?'Mavi':'Kırmızı'} kazandı</h1><div class="sub">${M.r} tur sürdü.</div></div><div class="row vs"><div class="who me"><b>Mavi</b><span>${hearts(M.hp[0])}</span></div><div class="who op2"><b>Kırmızı</b><span>${hearts(M.hp[1])}</span></div></div><div class="sub c">İki kişilik maçlarda kupa ve altın verilmez, kart seviyeleri de sayılmaz.</div><div class="sp1"></div><button class="bt" onclick="newMatch(true)">Rövanş</button><button class="b2" onclick="go('home')">Ana ekran</button></div>`;
  return `<div class="scr ${f.win?'wn':''}"><div class="row">${wallet()}</div>${f.win?Array.from({length:16},(_,i)=>`<i class="cn" style="animation-delay:${(.5+i*.08).toFixed(2)}s;left:${30+i%3*20}%"></i>`).join('')+Array.from({length:22},(_,i)=>`<i class="cf2" style="left:${(i*37%100)}%;background:${['#ffd23f','#e0483c','#2d7fe0','#57b96a','#f5a0c0','#fff'][i%6]};animation-delay:${-(i*.23%2.4).toFixed(2)}s"></i>`).join(''):''}<div class="c"><h1 class="big">${f.win?'Zafer':'Yenildin'}</h1>${f.lm?`<div class="pn"><b>${f.lm}</b></div>`:''}${f.gh?`<div class="sub">${f.gh} ${f.lv?'ile canlı maç':'ordusuna karşı'}</div>`:''}${f.ru?`<div class="pn str"><div class="row" style="justify-content:center;gap:10px">${rbdg(f.ru,40)}<div><b>Rütbe atladın!</b><div class="sub">Artık ${RK[f.ru][1]} rütbesindesin.</div></div></div></div>`:''}<div class="sub">${f.win?'Rakibin dört kalbi de bitti.':'Dört kalbin de bitti. Kartlarını geliştirip yeniden dene.'}</div><div class="hrow">${hearts(M.hp[0],28)}</div></div>
 <div class="g3">${rw(I.k(28),f.R.k,'kupa')}${rw(I.a(28),f.R.a,'altın')}${rw(I.e(28),f.R.e,'elmas')}</div>
 <div class="sub">${f.win?'Altın her galibiyette gelir. Elmas, kalan her kalbin için bir tane verilir.':'Kaybedince de biraz altın kazanırsın.'}</div>
 ${f.nw.length?`<div class="pn"><b>Yeni aşama hediyesi</b><div class="sub">Bu aşamanın öbür kartları artık Kartlar ekranından altınla alınabilir.</div><div class="g3">${f.nw.map((c,i)=>`<div class="cd nwc wave s${stOf(c)}" style="animation-delay:${.4+i*.25}s">${pic(c)}<strong>${C[c].n}</strong></div>`).join('')}</div></div>`:''}${seenHTML(f.seen)}
-<div class="sp1"></div><button class="bt" onclick="go('cards')">Kartlarını geliştir</button><button class="b2" onclick="newMatch()">Tekrar oyna</button><button class="b2" onclick="go('home')">Ana ekran</button></div>`}
+${f.lv?lvRmHTML():''}<div class="sp1"></div><button class="${f.lv&&LV&&LV.rm?'b2':'bt'}" onclick="go('cards')">Kartlarını geliştir</button>${f.lv?'':'<button class="b2" onclick="newMatch()">Tekrar oyna</button>'}<button class="b2" onclick="go('home')">Ana ekran</button></div>`}
 // kartlar
 const PRC=[0,200,350,500,700,1000],prc=c=>PRC[stOf(c)],avl=c=>P.k>=ST[stOf(c)][1];
 function buy(c){if(P.own.includes(c)||!avl(c)||P.a<prc(c))return;P.a-=prc(c);P.own.push(c);save();snd('chest');render()}
