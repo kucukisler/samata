@@ -116,7 +116,7 @@ button{transition:scale .08s}button:active:not(:disabled){scale:.94}.tin{animati
 .a3{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #b5cbd8;animation:a3 8s linear infinite}@keyframes a3{from{translate:0 0}to{translate:34px 880px}}
 .a4{width:16px;height:3px;border-radius:2px;background:rgba(255,226,190,.6);animation:a4 7s linear infinite}@keyframes a4{from{translate:0 0}to{translate:450px -20px}}
 .rg{position:absolute;top:378px;height:76px;overflow:hidden}.rg svg{display:block;opacity:.7;animation:rgw 2.4s linear infinite}@keyframes rgw{from{translate:-80px 0}to{translate:0 0}}
-.hit .sp{opacity:.45}.low .sp::after{content:"";position:absolute;right:16%;top:20%;width:7px;height:10px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#9fe3ff;border:1.5px solid var(--ink);animation:swt .7s ease-in infinite}@keyframes swt{to{translate:0 16px;opacity:0}}.many .low .sp::after{display:none}
+.low .sp::after{content:"";position:absolute;right:16%;top:20%;width:7px;height:10px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#9fe3ff;border:1.5px solid var(--ink);animation:swt .7s ease-in infinite}@keyframes swt{to{translate:0 16px;opacity:0}}.many .low .sp::after{display:none}
 .stn .in::after{box-shadow:15px 5px 0 -1px #ffe27a,-14px 6px 0 -1px #ffe27a;animation:orb .35s ease-in-out infinite alternate}@keyframes orb{from{translate:-6px 0}to{translate:6px -2px}}
 .joy0 .t0 .in,.joy1 .t1 .in{animation:hop .22s ease-in-out infinite alternate}
 .pf{position:absolute;width:26px;height:20px;margin:-10px -13px;border-radius:50%;background:#efe6d2;border:2.5px solid var(--ink);box-shadow:-12px 6px 0 -3px #efe6d2,13px 5px 0 -4px #efe6d2;z-index:1950}.pst{position:absolute;width:10px;height:10px;margin:-5px;background:#ffd23f;border:2px solid var(--ink);rotate:45deg;z-index:1960}
@@ -311,7 +311,7 @@ body{box-sizing:border-box;padding-top:env(safe-area-inset-top)}
 .ofx.slw{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23bfe9ff' stroke='%232a1e17' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8L5 16' stroke='%232d7fe0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .ofx.rag{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2q7 6 4 11q3 0 3 4a7 7 0 0 1-14 0q0-5 4-8q0 4 2 4q-1-6 1-11z' fill='%23ff7a2e' stroke='%232a1e17' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .ofx.hl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z' fill='%23a9ef8d' stroke='%232a1e17' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.hit .sp{opacity:1;filter:brightness(2.1) saturate(.35)}
+
 .rag .shd{background:rgba(224,72,60,.6);border-color:#e0483c}
 .mf.bg{width:58px;height:58px;margin:-29px}
 .dn.lg{font-size:20px}.dn.xl{font-size:24px;color:#ffd23f}
@@ -407,7 +407,7 @@ button{transition:scale .08s,filter .08s}button:active:not(:disabled){filter:bri
 
 .vo{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.vsm{position:absolute;overflow:visible;z-index:2050}[data-k="1"] .arm path{visibility:hidden}
 </style></head><body><div id="app"></div>
-<script>const VER='1798000051';const C=[
+<script>const VER='1798003151';const C=[
 ['Okçu','Uzaktan atar','Aynı anda üç rakibe ok atar.',6,5,5.5,1.1,1.3,0,{multi:3}],
 ['Kalkancı','Koruyucu','Önde durur, oklar ona yarı yarıya işler.',14,2,.95,1,1.2,0,{rres:.5}],
 ['Mızraklı','Saf tutar','Üç kişi gelir, hücum edenlere iki kat vurur.',5,3,1.3,1.1,1.1,0,{spawn:3,anti:1}],
@@ -500,7 +500,7 @@ function attack(S,u,T,U){const f=u.f;u.t=u.cd;u.lunge=.26;u.hid=0;if(!u.nm&&(NAM
  if(f.aoe){hs=en.filter(e=>D(e,T)<f.aoe*AM(u));S.ev.push({k:'o',x:T.x,z:T.z,r:f.aoe*AM(u),c:u.c})}
  if(f.saoe){hs=en.filter(e=>D(e,u)<f.saoe*AM(u)&&(!e.fly||u.fly));S.ev.push({k:'o',x:u.x,z:u.z,r:f.saoe*AM(u),c:u.c})}
  for(const v of hs)hit(S,u,v,d*(v===T||f.aoe||f.saoe?1:.7),ranged);u.first=0;u.ch=0}
-function simStep(S,dt){S.t+=dt;const U=S.u.filter(u=>!u.dead);
+function simStep(S,dt){S.t+=dt;const U=S.u.filter(u=>!u.dead);const AY=U.length<=8?1.05:U.length<=16?.9:U.length<=30?.75:.6;
  for(const u of U){u.ad=1;u.ah=u.hs>0?1.5:1;u.mv=0}
  for(const a of U)if(a.f.aura)for(const b of U)if(b.side==a.side&&b!==a&&D(a,b)<a.f.ar){const v=1+a.f.av*a.m;if(a.f.aura=='d')b.ad=Math.max(b.ad,v);else b.ah=Math.max(b.ah,v)}
  for(const u of U){if(u.dead)continue;const f=u.f;
@@ -523,11 +523,11 @@ function simStep(S,dt){S.t+=dt;const U=S.u.filter(u=>!u.dead);
     if(Math.abs(u.z)>=.95){let bc=1e9,cur=1e9;for(const q of S.fl?BRR:BRX){let ld=0;for(const b of U)if(b!==u&&b.side==u.side&&!b.fly&&!b.bur&&Math.abs(b.x-q)<.75&&Math.abs(b.z)<2&&b.z*u.z>=0)ld++;const c=Math.abs(q-u.x)+.7*ld;if(q===u.br)cur=c;if(c<bc){bc=c;bx=q}}if(u.br!=null&&cur<bc+.8)bx=u.br;u.br=bx}
     if(Math.abs(u.z)>=.95&&Math.abs(u.x-bx)>.3){gx=bx;gz=u.z>0?1.05:-1.05}else{gx=bx;gz=sg*1.1}}
    const dd=Math.hypot(gx-u.x,gz-u.z)||.01;let ux=(gx-u.x)/dd,uz=(gz-u.z)/dd;
-   if(!u.fly&&!u.bur){let bl=null,bd=.8;for(const b of U)if(b!==u&&b.side==u.side&&!b.dead&&!b.fly&&!b.bur&&!b.jmp){const rx=b.x-u.x,rz=b.z-u.z,f=rx*ux+rz*uz;if(f>0&&f<bd&&Math.abs(rz*ux-rx*uz)<.48){bd=f;bl=b}}
+   if(!u.fly&&!u.bur){let bl=null,bd=AY+.2;for(const b of U)if(b!==u&&b.side==u.side&&!b.dead&&!b.fly&&!b.bur&&!b.jmp){const rx=b.x-u.x,rz=b.z-u.z,f=rx*ux+rz*uz;if(f>0&&f<bd&&Math.abs(rz*ux-rx*uz)<AY*.8){bd=f;bl=b}}
     if(bl){const l=(bl.z-u.z)*ux-(bl.x-u.x)*uz,s=l>1e-6?-1:l<-1e-6?1:u.k&1?1:-1,px=-uz*s,pz=ux*s,nx=ux*.35+px,nz=uz*.35+pz,nn=Math.hypot(nx,nz);ux=nx/nn;uz=nz/nn}}
    const st=Math.min(v,dd);u.x+=ux*st;u.z+=uz*st;u.mv=1}
   else{if(u.bur){if(u.ut>0)continue;u.bur=0;u.t=0;u.up=BUPS;T.stun=Math.max(T.stun,(u.dn?.3:.8)*u.m);S.ev.push({k:'e',x:u.x,z:u.z});if(!u.dn)S.ev.push({k:'n',s:u.side,x:u.x,z:u.z,t:'Tünel'});u.dn=1}if(u.t<=0)attack(S,u,T,U)}}
- for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++){const a=U[i],b=U[j];if(a.dead||b.dead||a.fly!=b.fly||a.bur||b.bur||a.jmp||b.jmp)continue;const d=D(a,b);if(d<.6){const p=(.6-d)*.5,dx=d?(a.x-b.x)/d:(S.fl?-1:1)*(RND()-.5),dz=d?(a.z-b.z)/d:S.fl?-.5:.5;a.x+=dx*p;a.z+=dz*p;b.x-=dx*p;b.z-=dz*p}}
+ for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++){const a=U[i],b=U[j];if(a.dead||b.dead||a.fly!=b.fly||a.bur||b.bur||a.jmp||b.jmp)continue;const d=D(a,b),ar=a.side==b.side?AY:Math.min(.8,AY);if(d<ar){const p=Math.min((ar-d)*.5,ar>.6&&d>.6?dt*1.5:9),dx=d?(a.x-b.x)/d:(S.fl?-1:1)*(RND()-.5),dz=d?(a.z-b.z)/d:S.fl?-.5:.5;a.x+=dx*p;a.z+=dz*p;b.x-=dx*p;b.z-=dz*p}}
  for(const u of U){u.x=Math.max(-3.2,Math.min(3.2,u.x));u.z=Math.max(-6.6,Math.min(6.6,u.z));if(S.ar==1&&!u.fly&&!u.bur&&!u.jmp&&Math.abs(u.z)<.9){const bx=near(S,u.x);u.x=Math.max(bx-BW,Math.min(bx+BW,u.x))}}
  const A=[0,0],H=[0,0],M=[0,0];for(const u of S.u){M[u.os]+=u.mhp;if(!u.dead){A[u.os]++;H[u.os]+=u.hp}}
  if(!A[0]||!A[1])S.win=A[0]?0:A[1]?1:2;else if(S.t>45){const p=H[0]/M[0],q=H[1]/M[1];S.win=Math.abs(p-q)<.03?2:p>q?0:1}
